@@ -1,0 +1,88 @@
+/* 讲义式测试报告。设计坐标 900×1200，2x 渲染为 1800×2400。数值来源见 references/design-spec.md */
+@font-face{font-family:"LNR Title";src:url(/_fonts/Huiwenmincho-improved.ttf);font-weight:400 900;
+  /* 逗号句号顿号在汇文里居中，交给宋体，才会落在左下角 */
+  unicode-range:U+2E80-3000,U+3003-FF0B,U+FF0D-FFEF}
+@font-face{font-family:"LNR Kai";src:url(/_fonts/LXGWWenKai-Regular.ttf);font-weight:400}
+@font-face{font-family:"LNR Kai";src:url(/_fonts/LXGWWenKai-Medium.ttf);font-weight:700}
+:root{
+  --ink:#141414;--text2:#333;--gray:#666;--line:#ddd;--paper:#fff;
+  --hl:#ffe45c;--hl-soft:#ffed8f;--hl-box:#fff0a5;--panel:#f4f4f2;
+  --latin:Charter,"Bitstream Charter","XCharter","Charis SIL";
+  --song:var(--latin),"Songti SC","Source Han Serif SC","Noto Serif CJK SC","Noto Serif SC",serif;
+  --title:var(--latin),"LNR Title","Songti SC","Noto Serif CJK SC",serif;
+  --kai:var(--latin),"LNR Kai","Kaiti SC",serif;
+  --mono:Courier,"Courier Prime","Courier New",var(--song)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#ccc}
+body{width:900px;font:16.5px/27px var(--song);color:var(--ink);-webkit-font-smoothing:antialiased;font-synthesis:none;font-variant-ligatures:none}
+code{font-family:var(--mono);font-size:.94em}
+.page{position:relative;width:900px;height:1200px;background:var(--paper);overflow:hidden;break-after:page}
+mark{background:var(--hl);color:inherit;padding:1px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.page p+p{margin-top:12px}
+
+/* 页眉页脚：报告名、页码、署名、章名由 report.js 填 */
+.head,.foot{position:absolute;left:57px;right:57px;display:flex;justify-content:space-between;color:var(--gray)}
+.head{top:36px;font:13.5px/20px var(--kai)}
+.foot{top:1151px;font:13px/20px var(--song)}
+
+/* 内页 */
+.chapter>h1{position:absolute;left:57px;right:57px;top:66px;height:58px;display:flex;align-items:baseline;gap:22px;white-space:nowrap;font:700 34px/58px var(--title)}
+.chapter>h1 .no{font:400 53px/58px var(--latin);position:relative;top:-1.5px}
+.flow{position:absolute;left:57px;right:57px;top:135px;bottom:124px;display:flex;flex-direction:column;justify-content:space-between}
+.row{display:grid;grid-template-columns:546px 196px;column-gap:44px;align-items:start}
+.row>.side{display:flex;flex-direction:column;gap:15px;padding-top:.5px}
+.note{font:13px/21.25px var(--kai);color:var(--text2)}
+.note b:first-child{color:var(--ink);margin-right:.15em}
+.note b:first-child::after{content:"."}
+h2{font:700 18.5px/28px var(--title);margin-bottom:3px}
+h2 .no{margin-right:8px}
+.takeaway{position:absolute;left:57px;right:57px;top:1088px;border-top:1.5px solid var(--ink);padding-top:10.5px;display:grid;grid-template-columns:105px 1fr;font:14.2px/22px var(--song)}
+.takeaway>b{font:700 14.3px/22px var(--kai)}
+
+/* 图、表 */
+.cap{font:13.3px/19.5px var(--kai);color:#444}
+.cap b{font-family:var(--song);color:var(--ink);margin-right:5px}
+figure .cap{margin-top:10px}
+table{width:100%;border-collapse:collapse;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);font:14.2px/20.5px var(--song);margin-top:4px}
+th{font:400 13.3px/20px var(--kai);text-align:left;color:#444;padding:6px 12px 6px 0;border-bottom:1px solid var(--ink)}
+td{padding:7px 12px 6.5px 0;vertical-align:top;border-top:.5px solid var(--line)}
+tbody tr:first-child td{border-top:0}
+td:first-child{font-weight:700}
+th:last-child,td:last-child{padding-right:0}
+.nowrap td,.nowrap th{white-space:nowrap}
+tr.best td>span{background:var(--hl);padding:0 3px;display:inline-block}
+.quote{border:.75px solid var(--ink);background:var(--panel);padding:7px 12px;font:11.5px/17px var(--song)}
+.quote.good{background:var(--hl-box)}
+.quote+.quote{margin-top:19px}
+.quote u{font-weight:700;text-underline-offset:2px}
+ol.steps{list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;padding-left:26px;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:0;color:var(--gray)}
+svg{display:block;overflow:visible}
+svg text{font-family:var(--song);fill:var(--ink)}
+.doodle{align-self:center;position:relative;width:100%;display:flex;justify-content:center}
+.doodle img,.doodle svg.figure{height:100px;width:auto;max-width:150px}
+.doodle .arrow{position:absolute;left:-34px;top:62%}
+
+/* 封面 */
+.cover .eyebrow{position:absolute;right:184px;top:52px;width:130px;text-align:right;font:12px/16.5px var(--kai);color:var(--gray)}
+.cover .hero{position:absolute;right:58px;top:94px}
+.cover .hero svg,.cover .hero img{height:168px;width:auto}
+.cover>h1{position:absolute;left:57px;top:117px;font:700 42.6px/52px var(--title);white-space:nowrap}
+.cover>h1 span{display:block;width:max-content}
+.cover>h1 span.hl{background:var(--hl);padding:0 4px 0 6px}
+.cover>h1 span.hl:last-child{padding-bottom:3px}
+.cover .sub{position:absolute;left:57px;right:57px;top:288px;border-top:1.5px solid var(--ink);padding-top:9.5px;display:flex;justify-content:space-between;white-space:nowrap}
+.cover .sub span:last-child{color:var(--gray)}
+.cover .lead{position:absolute;left:57px;right:57px;top:347px}
+.cover .cols{position:absolute;left:57px;right:57px;top:708px;bottom:70px;display:grid;grid-template-columns:366px 372px;column-gap:48px}
+.dropcap{float:left;font:56px/54px var(--title);width:66px}
+.toc h2{font-size:16.5px;line-height:20px;padding-bottom:7px;margin:0;border-bottom:1.5px solid var(--ink)}
+.toc a{display:grid;grid-template-columns:27px 1fr auto;color:inherit;text-decoration:none;padding:10px 0 9px;border-bottom:.5px solid var(--line)}
+.toc a:last-of-type{border-bottom:1.5px solid var(--ink)}
+.toc a .n,.toc a .p{font:14.5px/24px var(--latin);color:#555}
+.toc a b{font:700 14.8px/24px var(--song)}
+.toc a small{grid-column:2;font:12.3px/18px var(--kai);color:#777}
+.toc .fine{font:12.6px/19.6px var(--kai);color:#444;margin-top:20px}
+.toc .fine b{color:var(--ink)}

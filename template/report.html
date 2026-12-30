@@ -1,0 +1,128 @@
+<!doctype html>
+<!-- 空白模板：复制到自己的工作目录再改。页码、章节号、图表号、目录页码自动生成，不要手写。 -->
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>报告名</title><link rel="stylesheet" href="/_lnr/report.css"></head>
+<body data-report="栏目名 · 报告名" data-author="@你的账号 · 栏目名">
+
+<!-- 封面：标题 + 主图 + 摘要 + 目录 -->
+<section class="page cover">
+  <div class="eyebrow">一句话说明<br>这份笔记怎么来的</div>
+  <div class="hero" data-doodle="point"></div>
+  <h1><span>第一行写现象，</span><span class="hl">第二行写反差：</span><span class="hl">第三行写读者要的问题？</span></h1>
+  <div class="sub"><span>测试对象 · 测试环境</span><span>选手甲 · 选手乙 · 选手丙</span></div>
+  <figure class="lead">
+    <div class="chart" data-type="scatter"><script type="application/json">
+    {"height":308,"xDomain":[0,100],"yMax":40,"yStep":10,"unit":"%","yLabel":"纵轴指标（越低越好）","xLabel":"横轴指标",
+     "xTicks":[{"at":10,"label":"10"},{"at":50,"label":"50"},{"at":90,"label":"90"}],
+     "zones":[{"x0":0,"x1":20,"y1":40,"label":"特殊区间"},{"x0":60,"x1":100,"y1":19.5,"label":"推荐区","tone":"hl"}],
+     "points":[{"x":10,"y":24,"name":"选手甲","sub":"24% · 备注","main":true},{"x":50,"y":16,"name":"选手乙","sub":"16% · 备注","main":true,"a":"end","dx":-8,"dy":20},{"x":88,"y":9,"name":"选手丙","sub":"9% · 备注","main":true,"a":"middle","dy":22},{"x":40,"y":33,"name":"陪跑选手","sub":"33%","dx":12,"dy":-3}]}
+    </script></div>
+    <div class="cap">一句话说出这张图的结论，不要只写图里有什么。</div>
+  </figure>
+  <div class="cols">
+    <div>
+      <p><span class="dropcap">首</span>字下沉两行。第一段写背景：什么事引起了关注，争议在哪里。读者看完要知道这份测试为什么值得读。这一栏每行约二十二个字。</p>
+      <p>第二段写怎么测的：设备、样本量、选手名单。<b>关键名词加粗</b>，读者扫一眼就能找到。没有亲自测过的数据要写明来源，不要写成自己的实测结果。</p>
+      <p>第三段直接给结论：哪种情况选谁，哪种情况不要选。后面各章只负责给出依据。三段加起来占满十二到十四行，左右两栏的底部才能对齐。</p>
+    </div>
+    <nav class="toc">
+      <h2>目录 · 几个判断</h2>
+      <a href="#c1"><b>第一章标题写成判断句</b><small>这一章用到的证据</small></a>
+      <a href="#c1a"><b>也可以指向某一节</b><small>页码按锚点自动计算</small></a>
+      <a href="#c2"><b>第二章标题</b><small>这一章用到的证据</small></a>
+      <a href="#c2a"><b>第二章的某一节</b><small>建议四到五条</small></a>
+      <p class="fine"><b>计分说明：</b>口径、归一化方法和数据来源放这里，两三行。</p>
+    </nav>
+  </div>
+</section>
+
+<!-- 章节页：正文 546px + 旁注 196px。每个 .row 左边讲一件事，右边放对应旁注 -->
+<section class="page chapter" id="c1" data-short="页脚短标题">
+  <h1>章标题写成判断句，最多二十字</h1>
+  <div class="flow">
+    <div class="row">
+      <p>开头两三行说清本章要回答的问题，再用<mark>黄色荧光标出全章唯一一句核心结论</mark>。一章只标一处，表格里可以再标一处。</p>
+      <div class="side"><div class="note"><b>旁注小标题</b> 旁注放条件、口径和例外，每条两到五行。</div></div>
+    </div>
+    <div class="row">
+      <div>
+        <div class="cap" data-kind="table">表题在表的上方</div>
+        <table>
+          <colgroup><col style="width:22%"><col style="width:33%"><col></colgroup>
+          <thead><tr><th>维度</th><th>常见说法</th><th>实测结果</th></tr></thead>
+          <tbody>
+            <tr><td>第一项</td><td>短语即可</td><td>数字加粗：<b>123×</b></td></tr>
+            <tr><td>第二项</td><td>短语即可</td><td><mark>最重要的一格可以标黄</mark></td></tr>
+            <tr><td>第三项</td><td>短语即可</td><td>代码名用 <code>code</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="side"><div class="note"><b>口径</b> 旁注与左侧内容顶部对齐。</div></div>
+    </div>
+    <div class="row">
+      <div>
+        <h2 id="c1a">小节标题</h2>
+        <p>小节正文先说结论，再说数字，最后说原因。</p>
+        <figure style="margin-top:22px">
+          <div class="chart" data-type="hbar"><script type="application/json">
+          {"max":158,"step":50,"unit":"×","rows":[{"name":"最好的一项","value":145,"label":"145×","tone":"hl","bold":true},{"name":"第二项","value":60,"label":"60×","tone":"ink"},{"name":"第三项","value":25,"label":"25×（备注）","tone":"mid"},{"name":"弱项","value":3,"label":"3×","tone":"light","muted":true}]}
+          </script></div>
+          <div class="cap">图题在图的下方，写结论。</div>
+        </figure>
+      </div>
+      <div class="side">
+        <div class="doodle" data-doodle="look"></div>
+        <div class="note"><b>插画旁白</b> 一页最多一个插画，配一句有态度的话。</div>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <h2>同一输入的两种输出</h2>
+        <div class="quote good"><b>推荐设置 · 错误率 5.9%</b><br>“……这里放原始输出，保留关键片段……”</div>
+        <div class="quote"><b>默认设置 · 错误率 12.8%</b><br>“……出错的词用<u>下划线加粗</u>标出……”</div>
+        <div class="cap" style="margin-top:10px">引文对照：黄底是推荐，灰底是对照组。</div>
+      </div>
+      <div class="side"><div class="note"><b>引用要原样</b> 不要改写模型输出。</div></div>
+    </div>
+  </div>
+  <div class="takeaway"><b>本章重点</b><span>全章只记一句话的话，就是这一句；最多两行。</span></div>
+</section>
+
+<section class="page chapter" id="c2" data-short="选型手册">
+  <h1>第二章：给出选择方法</h1>
+  <div class="flow">
+    <div class="row">
+      <p>最后一章适合放决策树和落地清单，让读者<mark>按自己的条件直接找到答案</mark>。</p>
+      <div class="side"><div class="note"><b>先看硬条件</b> 协议、体积、设备，先排除再比较。</div></div>
+    </div>
+    <figure>
+      <div class="chart" data-type="tree"><script type="application/json">
+      {"root":{"title":"你的需求","sub":"共同前提"},"branches":[{"when":"条件一","pick":"方案甲（备注）"},{"when":"最常见的条件","pick":"方案乙（备注）","best":true},{"when":"条件三","pick":"方案丙（备注）"},{"when":"条件四","pick":"方案丁（备注）"}]}
+      </script></div>
+      <div class="cap">决策树占满整页宽度，只有一条推荐路径标黄。</div>
+    </figure>
+    <div class="row">
+      <div>
+        <h2 id="c2a">能力剖面</h2>
+        <figure style="margin-top:8px">
+          <div class="chart" data-type="profile"><script type="application/json">
+          {"cols":["维度一","维度二","维度三","维度四"],"rows":[{"name":"选手甲","values":[0.43,0.68,0.73,1]},{"name":"选手乙","values":[0.95,0.3,0.77,0.82]},{"name":"选手丙","values":[0.94,0.88,0.97,0.48]}]}
+          </script></div>
+          <div class="cap">每列最高的一项自动标黄。分值要能说清来历。</div>
+        </figure>
+      </div>
+      <div class="side"><div class="doodle" data-doodle="think"></div><div class="note"><b>没有全能选手</b> 看你最常用的那一项。</div></div>
+    </div>
+    <div class="row">
+      <div>
+        <h2>上线前要做的三件事</h2>
+        <ol class="steps"><li>第一件事，写成可以直接执行的动作。</li><li>第二件事，写清检查标准。</li><li>第三件事，写清不做会怎样。</li></ol>
+      </div>
+      <div class="side"><div class="note"><b>什么时候要重测</b> 模型或设备换代后，结论可能会变。</div></div>
+    </div>
+  </div>
+  <div class="takeaway"><b>本章重点</b><span>用一句话收尾，说清选择标准。</span></div>
+</section>
+
+<script src="/_lnr/report.js"></script>
+</body></html>
